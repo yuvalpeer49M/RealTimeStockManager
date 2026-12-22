@@ -389,7 +389,7 @@ public class TwoThreeTree<K extends Comparable<K>> {
                     } else {
                         this.root = parentOfDelete.getLeft();
                         parentOfDelete.getLeft().setParent(null);
-                        return;
+                        break; // the neighbours' links below must still be updated
                     }
                 }
             }

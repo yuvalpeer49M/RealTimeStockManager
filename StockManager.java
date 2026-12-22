@@ -114,9 +114,9 @@ public class StockManager {
         Stock stockToChange = stockLeafByName.getData();  // convert to Stock
         Leaf<DoubleKey<Float, String>, Stock> stockLeafByPrice = findStockLeaf(stockToChange.getPrice(), stockID); //getting the leaf of the stock in price tree - O(log(n))
 
-        this.treeByPrice.delete(stockLeafByPrice);//O(log(n)) , in order to insert in a proper place later
+        stockToChange.removeChange(timestamp); // throws if the update cannot be removed, so it must run before the price tree is changed
 
-        stockToChange.removeChange(timestamp);
+        this.treeByPrice.delete(stockLeafByPrice);//O(log(n)) , in order to insert in a proper place later
 
         stockLeafByPrice.setKey(new DoubleKey<>(stockToChange.getPrice(), stockID));
         this.treeByPrice.insert(stockLeafByPrice);// insert in a proper place -  O(log(n))
