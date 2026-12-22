@@ -27,3 +27,12 @@ N = number of stocks, M = number of price changes for the stock, K = number of r
 - `StockManager.java`: the system's main class
 - `TwoThreeTree.java`: the 2-3 tree implementation
 - `Stock.java`: a stock and its price history
+
+## Tests
+`StockManagerTest.java` checks every operation, edge cases, all small insert and
+remove orders, and random operations compared with a simple model.
+
+```
+javac *.java
+java StockManagerTest
+```
